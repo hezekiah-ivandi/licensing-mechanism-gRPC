@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  backend-2-instance1:
+    image: hezekiah123/backend-2:latest
+    restart: always
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
+    volumes:
+      - ../client-system/certs:/app/certs
+      - ../client-system/env/public.pem:/app/public.pem
+      - ../client-system/env/license.key:/app/license.key
+
+  watchtower:
+    image: containrrr/watchtower
+    restart: always
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --cleanup --interval 30 --label-enable

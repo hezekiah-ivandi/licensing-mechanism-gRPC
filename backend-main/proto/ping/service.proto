@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package ping;
+
+option go_package = "github.com/hezekiah-ivandi/grpc-simulation/backend-main/proto/ping;pingpb";
+
+service PingService {
+    rpc Ping (stream PingRequest) returns (stream PingResponse);
+    rpc VerifyLicense (LicenseRequest) returns (LicenseResponse);
+}
+
+message PingRequest {
+    string message = 1;
+}
+
+message PingResponse {
+    string message = 1;
+    bool kill_switch = 2;
+}
+
+message LicenseRequest {
+    string license_key = 1;
+    string fingerprint = 2;
+}
+
+message LicenseResponse {
+    bool valid = 1;
+    string message = 2;
+    string token = 3;
+}

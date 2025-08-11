@@ -1,0 +1,50 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go build output
+*.o
+*.a
+*.lo
+*.la
+*.obj
+*.gch
+*.swp
+*.swo
+*.tmp
+
+# Build directories
+/bin/
+/build/
+/dist/
+
+# Go module & cache files
+go.sum
+vendor/
+
+# IDE/editor configs
+.vscode/
+.idea/
+*.iml
+
+# Logs & temp files
+*.log
+*.tmp
+*.cache
+
+# Private keys & certificates
+**/*.pem
+**/*.crt
+**/*.key
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+client-system
+CA
